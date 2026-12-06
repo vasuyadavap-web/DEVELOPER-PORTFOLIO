@@ -1,0 +1,56 @@
+=== ls -la ~ ===
+total 56
+drwxr-x--- 9 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 09:07 .
+drwxr-xr-x 3 root                 root                 4096 Dec  6 08:43 ..
+-rw------- 1 adminvasu_yadav_2007 adminvasu_yadav_2007  281 Dec  6 09:08 .bash_history
+-rw-r--r-- 1 adminvasu_yadav_2007 adminvasu_yadav_2007  220 Dec  6 08:43 .bash_logout
+-rw-r--r-- 1 adminvasu_yadav_2007 adminvasu_yadav_2007 3771 Dec  6 08:43 .bashrc
+drwxr-x--- 4 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:44 .cache
+drwxr-x--- 3 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:44 .config
+-rw-r--r-- 1 adminvasu_yadav_2007 adminvasu_yadav_2007   34 Dec  6 08:52 .gitignore
+-rw-rw-r-- 1 adminvasu_yadav_2007 adminvasu_yadav_2007    0 Dec  6 08:44 .motd_shown
+-rw-r--r-- 1 adminvasu_yadav_2007 adminvasu_yadav_2007  807 Dec  6 08:43 .profile
+drwxr-xr-x 2 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:51 API
+drwxr-xr-x 2 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:51 Linux
+drwxr-xr-x 2 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:51 Portfolio
+drwxr-xr-x 2 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:51 Screenshots
+drwxr-xr-x 2 adminvasu_yadav_2007 adminvasu_yadav_2007 4096 Dec  6 08:51 ShellScripts
+
+=== ps aux | head -10 ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1 17.8  0.3  24220 15368 ?        Ss   10:49   0:01 /sbin/init
+root           2  0.2  0.0   3760  2332 hvc0     Sl+  10:49   0:00 /init
+root           3  0.0  0.0   3612  2096 hvc0     S+   10:49   0:00 init-watcher
+root           8  0.0  0.0   3760  2104 hvc0     Sl+  10:49   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          51  7.5  0.4  50508 24004 ?        S<s  10:49   0:00 /usr/lib/systemd/systemd-journald
+systemd+      72  2.4  0.2  22416 14392 ?        Ss   10:49   0:00 /usr/lib/systemd/systemd-resolved
+root          98  7.1  0.2  34708 11992 ?        Ss   10:49   0:00 /usr/lib/systemd/systemd-udevd
+root         116  1.3  0.0   2888  1948 ?        Ss   10:49   0:00 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+root         117  0.1  0.0   4472  3096 ?        Ss   10:49   0:00 /usr/sbin/cron -f -P
+
+=== df -h ===
+Filesystem      Size  Used Avail Use% Mounted on
+none            2.4G     0  2.4G   0% /usr/lib/modules/6.18.40.1-microsoft-standard-WSL2
+none            2.4G  4.0K  2.4G   1% /mnt/wsl
+drivers          98G   87G   12G  89% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.8G  954G   1% /
+none            2.4G   36K  2.4G   1% /mnt/wslg
+none            2.4G     0  2.4G   0% /usr/lib/wsl/lib
+rootfs          2.4G  3.3M  2.4G   1% /init
+none            2.4G  484K  2.4G   1% /run
+none            2.4G     0  2.4G   0% /run/lock
+none            2.4G     0  2.4G   0% /run/shm
+none            2.4G  820K  2.4G   1% /mnt/wslg/versions.txt
+none            2.4G  820K  2.4G   1% /mnt/wslg/doc
+C:\              98G   87G   12G  89% /mnt/c
+E:\             126G   17G  110G  14% /mnt/e
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.4G     0  2.4G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           478M   12K  478M   1% /run/user/1000
+
+=== free -h ===
+               total        used        free      shared  buff/cache   available
+Mem:           4.7Gi       586Mi       3.6Gi       4.8Mi       616Mi       4.1Gi
+Swap:          2.0Gi          0B       2.0Gi
