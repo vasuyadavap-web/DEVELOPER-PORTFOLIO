@@ -1,0 +1,16 @@
+============================================================
+  System Information Report
+  Name: Vardaan | Roll No: 2601060034
+  Date: Sun Dec  6 11:30:02 UTC 2026
+============================================================
+CPU Model : AMD Ryzen 3 3250U with Radeon Graphics
+CPU Cores : 4
+Memory    : Total: 4.7Gi | Used: 559Mi
+
+Top 3 Processes by CPU Usage:
+    PID COMMAND         %CPU
+    394 systemd         23.0
+    423 bash            18.3
+      1 systemd         17.1
+============================================================
+Report generated successfully.
