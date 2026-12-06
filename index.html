@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vardaan | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 60%, #9333ea 100%);
+      padding: 3.75rem 1.5rem 3.25rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 0.9rem;
+    }
+    header h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+    header .subtitle {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      max-width: 720px;
+      margin: 0 auto 1.35rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary:hover { background: #1e293b; text-decoration: none; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); text-decoration: none; transform: translateY(-1px); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    section {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.35);
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p { color: var(--muted); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    .meta-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .meta-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .skill-box h3 {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-bottom: 0.65rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .tag {
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .project-card h3 { font-size: 1.02rem; color: var(--text); }
+    .project-card p { font-size: 0.92rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.9rem; font-weight: 600; }
+    .connect-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+    .connect-list li { color: var(--muted); }
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      padding: 0 1rem 2.25rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge-pill">BCA (AI and DS) &bull; Batch 2024&ndash;28 &bull; Roll No: 2601060034</div>
+    <h1>Vardaan</h1>
+    <p class="subtitle">
+      Student Developer at K.R. Mangalam University, Gurugram (Session 2025&ndash;2026) &mdash;
+      Building skills across Linux, Bash Scripting, Git/GitHub, REST APIs, Python, and Web Development.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/vasuyadavap-web" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/vasu-yadav-939393335" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-secondary" href="Portfolio/Resume_Vardaan.pdf" target="_blank" rel="noopener">Resume PDF</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Hello! I am Vardaan, an undergraduate student pursuing BCA (Artificial Intelligence and Data Science)
+        at K.R. Mangalam University, Gurugram. This capstone portfolio documents practical systems, shell automation,
+        API integration, and web engineering work built and verified directly on my Linux environment.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Roll Number</div>
+          <div class="meta-value">2601060034</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Programme &amp; Batch</div>
+          <div class="meta-value">BCA (AI and DS), 2024&ndash;28</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">University &amp; Session</div>
+          <div class="meta-value">K.R. Mangalam University (2025&ndash;2026)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python (Beginner)</span>
+            <span class="tag">Bash</span>
+            <span class="tag">HTML5 &amp; CSS3</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools</h3>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Linux Terminal</span>
+            <span class="tag">Postman</span>
+            <span class="tag">curl &amp; jq</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Concepts</h3>
+          <div class="tags">
+            <span class="tag">File Systems</span>
+            <span class="tag">Process Management</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Markdown</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Capstone Modules &amp; Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>Linux System Profiling (CO1)</h3>
+          <p>Captured real CPU, memory, storage, kernel, and process diagnostics along with binary conversion steps.</p>
+          <div class="project-links">
+            <a href="Linux/system_profile.md">system_profile.md</a>
+            <a href="Linux/commands_output.txt">commands_output.txt</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Bash Automation Scripts (CO2)</h3>
+          <p>Executable shell utilities for live hardware/process reporting and timestamped tarball backups.</p>
+          <div class="project-links">
+            <a href="ShellScripts/sysinfo.sh">sysinfo.sh</a>
+            <a href="ShellScripts/backup.sh">backup.sh</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>REST APIs &amp; Python Tooling (CO3)</h3>
+          <p>Live GitHub and JSONPlaceholder API captures, jq transformations, HTTP 200/404 analysis, and Python client.</p>
+          <div class="project-links">
+            <a href="API/api_summary.md">api_summary.md</a>
+            <a href="API/fetch_api.py">fetch_api.py</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Portfolio &amp; Learning Roadmap (CO4)</h3>
+          <p>Structured resume, one-page PDF export, semester-wise roadmap, and GitHub Pages showcase.</p>
+          <div class="project-links">
+            <a href="Portfolio/resume.md">resume.md</a>
+            <a href="Portfolio/learning_roadmap.md">learning_roadmap.md</a>
+            <a href="https://github.com/vasuyadavap-web/DEVELOPER-PORTFOLIO" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="connect">
+      <h2>Connect With Me</h2>
+      <ul class="connect-list">
+        <li><strong>GitHub:</strong> <a href="https://github.com/vasuyadavap-web" target="_blank" rel="noopener">github.com/vasuyadavap-web</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/vasu-yadav-939393335" target="_blank" rel="noopener">linkedin.com/in/vasu-yadav-939393335</a></li>
+        <li><strong>Live Site:</strong> <a href="https://vasuyadavap-web.github.io/DEVELOPER-PORTFOLIO/" target="_blank" rel="noopener">vasuyadavap-web.github.io/DEVELOPER-PORTFOLIO</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Vardaan (Roll No: 2601060034) &bull; K.R. Mangalam University, Gurugram
+  </footer>
+</body>
+</html>
